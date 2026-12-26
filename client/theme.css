@@ -761,3 +761,12 @@ html body #contact.stack {
   border-radius: 50%; font-size: 1.3rem;
 }
 .socials--icons a svg { display: block; }
+
+
+/* ===== Map placeholder (loads the map only when tapped) ===== */
+.map-placeholder {
+  display: block; width: 100%; height: 220px; margin-top: 10px; border-radius: 16px; cursor: pointer;
+  border: 1px dashed var(--accent-2); background: var(--card-glass); color: var(--text);
+  font: inherit; font-size: 1rem;
+}
+.map-placeholder:hover { border-style: solid; }
