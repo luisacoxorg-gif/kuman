@@ -614,3 +614,21 @@ html .section--alt { background: rgba(13,13,34,0.55); }
 .card { background: var(--card-glass); border-radius: 18px; transition: 0.3s; }
 .card:hover { transform: translateY(-8px); box-shadow: 0 0 45px rgba(139,92,246,0.55); }
 .form input, .form textarea { background: rgba(255,255,255,0.06); color: var(--text); }
+a[href*="wa.me"],
+a[href*="whatsapp"] {
+  width: 52px !important;
+  height: 52px !important;
+  bottom: 90px !important;
+  right: 16px !important;
+  left: auto !important;
+  z-index: 50 !important;
+}
+
+footer {
+  padding-bottom: 120px !important;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 768px) {
+  html, body { overflow-x: hidden; }
+}
