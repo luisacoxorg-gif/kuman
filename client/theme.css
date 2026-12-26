@@ -753,3 +753,11 @@ html body #contact.stack {
   .wa__toggle { width: 48px; height: 48px; font-size: 1.8rem; box-shadow: none; }
   .footer { padding-bottom: 90px; }
 }
+
+/* ===== Round social icons in the top section ===== */
+.socials--icons { gap: 14px; }
+.socials--icons a {
+  display: grid; place-items: center; width: 46px; height: 46px; padding: 0;
+  border-radius: 50%; font-size: 1.3rem;
+}
+.socials--icons a svg { display: block; }
