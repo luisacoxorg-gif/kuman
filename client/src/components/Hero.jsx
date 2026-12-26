@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { FaGithub, FaLinkedinIn, FaInstagram, FaWhatsapp, FaEnvelope } from 'react-icons/fa';
 import myPhoto from '../../photo/me.jpg';
 
 // Edit your details here
@@ -8,9 +9,19 @@ const BIO =
   'I build fast, responsive and secure web applications, from clean React interfaces to REST APIs and MongoDB databases.';
 const GITHUB = 'https://github.com/aniruddhasamal';
 const LINKEDIN = 'https://www.linkedin.com/in/aniruddha-samal-b31075302?utm_source=share_via&utm_content=profile&utm_medium=member_android';
-// The CV file lives in client/public/resume.pdf
-//const RESUME = '/resume.pdf';
+const INSTAGRAM = 'https://www.instagram.com/aniruddha_samal04';
+const WHATSAPP = 'https://wa.me/917735123532?text=Hello!%20I%20saw%20your%20portfolio.';
+const EMAIL = 'aniruddhasamal321@gmail.com';
+// The CV file lives in client/public/Aniruddha_Samal.pdf
 const RESUME = '/Aniruddha_Samal.pdf';
+
+const SOCIALS = [
+  { label: 'GitHub', href: GITHUB, icon: <FaGithub /> },
+  { label: 'LinkedIn', href: LINKEDIN, icon: <FaLinkedinIn /> },
+  { label: 'Instagram', href: INSTAGRAM, icon: <FaInstagram /> },
+  { label: 'WhatsApp', href: WHATSAPP, icon: <FaWhatsapp /> },
+  { label: 'Email', href: `mailto:${EMAIL}`, icon: <FaEnvelope />, same: true },
+];
 
 export default function Hero() {
   const [count, setCount] = useState(0);
@@ -44,9 +55,19 @@ export default function Hero() {
             <a className="btn btn--ghost" href="#contact">Get in touch</a>
             <a className="btn btn--ghost" href={RESUME} download="Aniruddha-Samal-Resume.pdf">Download CV</a>
           </div>
-          <ul className="socials">
-            <li><a href={GITHUB} target="_blank" rel="noreferrer">GitHub ↗</a></li>
-            <li><a href={LINKEDIN} target="_blank" rel="noreferrer">LinkedIn ↗</a></li>
+          <ul className="socials socials--icons">
+            {SOCIALS.map((s) => (
+              <li key={s.label}>
+                <a
+                  href={s.href}
+                  aria-label={s.label}
+                  title={s.label}
+                  {...(s.same ? {} : { target: '_blank', rel: 'noreferrer' })}
+                >
+                  {s.icon}
+                </a>
+              </li>
+            ))}
           </ul>
         </div>
         <div className="hero__photo">
