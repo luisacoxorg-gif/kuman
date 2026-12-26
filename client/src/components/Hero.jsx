@@ -9,7 +9,8 @@ const BIO =
 const GITHUB = 'https://github.com/aniruddhasamal';
 const LINKEDIN = 'https://www.linkedin.com/in/aniruddha-samal-b31075302?utm_source=share_via&utm_content=profile&utm_medium=member_android';
 // The CV file lives in client/public/resume.pdf
-const RESUME = '/resume.pdf';
+//const RESUME = '/resume.pdf';
+const RESUME = '/Aniruddha_Samal.pdf';
 
 export default function Hero() {
   const [count, setCount] = useState(0);
