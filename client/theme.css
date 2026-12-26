@@ -730,4 +730,26 @@ html body #contact.stack {
 }
 .wa__gmail { display: block; text-align: center; padding: 0 12px 14px; color: #22d3ee; }
 .wa__toggle { display: grid; place-items: center; color: #fff; font-size: 2.2rem; padding: 0; }
+/* ===== Mobile speed fixes (keep this at the very end of theme.css) ===== */
+@media (max-width: 800px), (pointer: coarse) {
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 
+  *, *::before, *::after {
+    animation: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  .typing::after { animation: blink 1s steps(1) infinite !important; }
+  body::before { animation: progress linear both !important; animation-timeline: scroll(root block) !important; }
+
+  .hero::after, .hero__glow { display: none !important; }
+  .hero h1 { filter: none !important; }
+  .nav, .nav--scrolled { background: rgba(7, 7, 20, 0.96) !important; }
+  .card, .form, .section--alt { box-shadow: none !important; }
+  html body .grid > .card:not(.form) { opacity: 1 !important; }
+
+  /* smaller WhatsApp button, and room at the bottom so it covers no text */
+  .wa { left: 12px; bottom: 12px; }
+  .wa__toggle { width: 48px; height: 48px; font-size: 1.8rem; box-shadow: none; }
+  .footer { padding-bottom: 90px; }
+}
